@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <input type="text" placeholder="Escribe el nombre" id="nombre" />
+        <button onclick="llamar()">Enviar</button>
+        <script>
+            function llamar() {
+                let url = "http://localhost:8080/";
+                fetch(url)
+                    .then((response) => {
+                        let r = response;
+                        console.log(r); // objeto response
+                        let d = r.text();
+                        console.log(d); //promesa de datos
+                        return d; //devolvemos la promesa
+                    })
+                    .then((datos) => console.log(datos));
+            }
+        </script>
+    </body>
+</html>
